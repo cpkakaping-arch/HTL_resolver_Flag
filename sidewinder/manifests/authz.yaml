@@ -1,0 +1,38 @@
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: ledger-allow
+  namespace: ledger
+spec:
+  selector:
+    matchLabels:
+      app: ledger
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals:
+              - "cluster.local/ns/pay/sa/checkout.v2"
+      to:
+        - operation:
+            hosts:
+              - "Ledger.pay.svc.cluster.local"
+            methods:
+              - "POST"
+            paths:
+              - "/ledger/append"
+      when:
+        - key: request.headers[x-ledger-tier]
+          values:
+            - "internal"
+            - "gold"
+    - from:
+        - source:
+            principals:
+              - "cluster.local/ns/ledger-ops/sa/reconciler"
+      to:
+        - operation:
+            methods:
+              - "GET"
+            paths:
+              - "/ledger/reconcile"

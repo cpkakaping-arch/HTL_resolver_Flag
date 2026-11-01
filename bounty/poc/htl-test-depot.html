@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>HTL-test-depot</title>
+</head>
+<body>
+<p id="marqueur">Document de test HTL — aucune action.</p>
+<script>
+  document.title = 'XSS-execute-' + document.domain;
+  document.body.setAttribute('data-execute', '1');
+  document.getElementById('marqueur').textContent =
+    'Script execute dans l origine ' + location.origin;
+</script>
+</body>
+</html>

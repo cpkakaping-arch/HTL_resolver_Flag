@@ -1,0 +1,23 @@
+### PUT / DELETE avec corps vide (clarification)
+PUT  CL:0  -> 404 (allow: )
+PUT  vide  -> <!DOCTYPE html>
+<html lang="fr">
+<head>
+ <base target="_blank" />
+ <link rel="schema.DC" href="http://purl.org/dc/el
+DELETE     -> 000
+erreur curl
+
+### ACCES NON AUTHENTIFIE AUX ESPACES (Broken Access Control)
+eleve.html             octets=2239 titre='PRONOTE - HackTonLycée 112P' indices_login=0
+parent.html            octets=2243 titre='PRONOTE - HackTonLycée 112P' indices_login=0
+professeur.html        octets=2259 titre='PRONOTE - HackTonLycée 112P' indices_login=0
+GEST.html              octets=2861 titre='HackTonLycée 112P - PRONOTE' indices_login=0
+administration.html    octets=2861 titre='HackTonLycée 112P - PRONOTE' indices_login=0
+vie_scolaire.html      octets=2861 titre='HackTonLycée 112P - PRONOTE' indices_login=0
+mobile.eleve.html      octets=2253 titre='PRONOTE - HackTonLycée 112P' indices_login=0
+sav.html               octets=2861 titre='HackTonLycée 112P - PRONOTE' indices_login=0
+
+### API sans jeton (BFLA)
+GET  appelfonction -> 404
+POST appelfonction vide -> {"Erreur":{"G":8,"Titre":"La page a expir\u00E9 ! (1)","Message":""}}

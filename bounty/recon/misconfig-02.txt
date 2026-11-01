@@ -1,0 +1,132 @@
+### Security misconfiguration — traces brutes du 27/10/2026 (0000112p sauf mention)
+
+# 1. En-tetes d'une page applicative 200
+$ curl -sD - -o /dev/null https://0000112p.index-education.net/pronote/eleve.html
+HTTP/2 200
+cache-control: no-cache
+pragma: no-cache
+content-length: 2246
+content-type: text/html; charset=UTF-8
+server: PRONOTE 2026.2.7 Microsoft-HTTPAPI/2.0
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+(pas de content-security-policy, pas de x-frame-options,
+ pas de permissions-policy, pas de cross-origin-*-policy)
+
+
+# 2. Nonce present, CSP absente — 5 espaces + mobile
+eleve.html        : 2 attribut(s) nonce, 0 occurrence(s) de Content-Security-Policy
+parent.html       : 2 attribut(s) nonce, 0 occurrence(s) de Content-Security-Policy
+professeur.html   : 2 attribut(s) nonce, 0 occurrence(s) de Content-Security-Policy
+accompagnant.html : 2 attribut(s) nonce, 0 occurrence(s) de Content-Security-Policy
+viescolaire.html  : 2 attribut(s) nonce, 0 occurrence(s) de Content-Security-Policy
+
+# Contexte reel des nonces
+<script nonce="B79E9413E5FB5C46AEBB3A5E7F79C511">
+ <script nonce="B79E9413E5FB5C46AEBB3A5E7F79C511">(function(){
+
+# Deux reponses successives : le nonce change bien a chaque fois
+mobile.eleve.html -> nonce="6B3287986136F94FBA373FD3385928C6"
+mobile.eleve.html -> nonce="8A8EB5E8647999419256D08991DBC42A"
+
+
+# 3. En-tetes selon le code de statut
+404 applicatif (page PRONOTE 2871 octets) :
+  cache-control: no-cache
+  pragma: no-cache
+  content-type: text/html; charset=utf-8
+  server: PRONOTE 2026.2.7 Microsoft-HTTPAPI/2.0
+  -> strict-transport-security / x-content-type-options / referrer-policy : ABSENTS (compte = 0)
+
+500 (corps non deserialisable) :
+HTTP/2 500
+cache-control: no-cache
+pragma: no-cache
+server: PRONOTE 2026.2.7 Microsoft-HTTPAPI/2.0
+content-length: 0
+  -> aucun en-tete de securite, aucun corps
+
+400 http.sys / 404 racine du domaine :
+  content-type: text/html; charset=us-ascii
+  server: Microsoft-HTTPAPI/2.0           (build IIS non divulgue)
+  content-length: 315
+
+
+# 4. Type MIME des reponses JSON
+$ curl -sD - -X POST -H "Content-Type: application/json" -d '{}' .../appelfonction/1/1/000...
+HTTP/2 200
+content-type: text/html; charset=UTF-8     <-- du JSON annonce en text/html
+content-length: 69
+{"Erreur":{"G":8,"Titre":"La page a expir\u00e9 ! (1)","Message":""}}
+
+
+# 5. Corps non conforme -> 500 (validation d'entree absente)
+"ceci nest pas du json"  -> 500
+[]                       -> 500
+"abc"                    -> 500
+{"session":1,"no":"x","id":"Navigation"} -> 200 {"Erreur":{"G":8,...}}
+
+
+# 6. Cache des reponses personnalisees
+cache-control: no-cache        (ni private, ni no-store)
+pragma: no-cache
+aucun en-tete vary
+
+
+# 7. Detection de navigateur contournable
+sans UA moderne : eleve.html        -> "Votre navigateur est incompatible avec ce site"
+sans UA moderne : eleve.html?fd=1   -> application complete + bundles (4 <script src=...>)
+
+
+# 8. Points solides (controles qui resistent)
+source maps : eleve_ext.js.map -> 404 (2871 o) ; eleve.js.map -> 404 (2871 o)
+chemins     : web.config, appsettings.json, parametres/, sauvegarde/, backup/, logs/,
+              temp/, administration/, obj/, bin/  -> tous 404 (2871 o)
+/pronote    : 301 -> https://0000112p.index-education.net/pronote/   (meme hote)
+fichierurlpublique (0000114p) :
+  cache-control: private, no-transform, max-age=31536000
+  content-type: image/png ; x-content-type-options: nosniff
+
+# 9. Fichier utilisateur : lie a sa session
+GET /pronote/FichiersExternes/22ff37a0.../2222222.html
+  sans Session      -> 404
+  Session=1         -> 404
+  Session=0         -> 404
+  Session=9999999   -> 404
+  Session=4595014   -> 404   (numero d'une autre session valide)
+  Session=8399454   -> 404   (numero d'une autre session valide)
+  Session=6535212   -> 200 (101 o)   <-- session qui a produit le lien parametre
+
+# 10. Inventaire des espaces (12 noms, un essai par nom)
+direction.html         -> 200  (page "L'Espace ... n'est pas publie par l'etablissement.", 1970 o)
+secretaire.html        -> 404
+intendant.html         -> 404
+infirmerie.html        -> 404
+cdi.html               -> 404
+gestion.html           -> 404
+GEST.html              -> 404
+personnel.html         -> 404
+documentation.html     -> 404
+mobile.viescolaire.html    -> 200
+mobile.professeur.html     -> 200
+mobile.accompagnant.html   -> 200
+
+# Lecture : espace existant non publie -> 200 (soft-404) ; nom inconnu -> 404.
+# La difference rend les noms d'espaces enumerables.
+
+# 11. CORS / CORP
+fichierurlpublique avec Origin arbitraire -> 0 en-tete access-control / cross-origin
+bundles JS                                -> 0 en-tete cross-origin / access-control
+manifest.json                             -> application/json, nosniff, cache private (correct)
+
+# 12. Le parametre fd=1 ne contourne PAS la publication des espaces
+direction.html?fd=1      -> toujours "L'Espace ... n'est pas publie" (1971 o, aucun bundle)
+direction.html           -> idem sans User-Agent moderne
+= fd=1 ne leve que la detection de navigateur, pas l'etat de publication.
+
+# 13. Symetrie 0000114p (meme comportement que 0000112p)
+professeur.html : nonces=2, csp=0
+eleve.html      : nonces=2, csp=0
+404 applicatif  : 0 en-tete de securite sur 3
+corps "[]"      : 500

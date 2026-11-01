@@ -1,0 +1,16 @@
+### CODES HTTP des pages testees
+eleve.html               200 2258o
+parent.html              200 2256o
+professeur.html          200 2272o
+GEST.html                404 2871o
+administration.html      404 2871o
+vie_scolaire.html        404 2871o
+sav.html                 404 2871o
+mobile.eleve.html        200 2272o
+inexistant-htl.html      404 2871o
+
+### Les pages 2xxx octets sont-elles des coquilles avec login JS ?
+<body>
+
+### Reprise 0000114p
+0000114p HTTP 200 en 0.319355s (212.114.10.89)

@@ -1,0 +1,38 @@
+### METHODES HTTP
+OPTIONS   501
+TRACE     501
+PUT       411
+DELETE    000
+PATCH     501
+PROPFIND  501
+
+### ERREUR VERBEUSE (chemin malforme)
+HTTP/2 400 
+content-type: text/html; charset=us-ascii
+server: Microsoft-HTTPAPI/2.0
+date: Tue, 27 Oct 2026 16:49:51 GMT
+content-length: 324
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN""http://www.w3.org/TR/html4/strict.dtd">
+<HTML><HEAD><TITLE>Bad Request</TITLE>
+
+### 404 (corps)
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+ <base target="_blank" />
+ <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/" />
+ <title>HackTonLycée 112P - PRONOTE</title>
+ <meta name="DC.title" content="HackTonLycée 112P - PRONOTE" />
+ <meta name="description" content="PRONOTE  - HackTonLycée 112P -  - gestion des notes, absences, punitions, cahier de textes pour les établissements
+
+### .well-known / robots
+/robots.txt                  404 315o
+/.well-known/security.txt    404 315o
+/pronote/robots.txt          404 2871o
+
+### LISTING REPERTOIRES
+/pronote/images/     0
+/pronote/            0
+/pronote/logs/       0
+/pronote/tmp/        0

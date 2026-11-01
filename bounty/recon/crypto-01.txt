@@ -1,0 +1,16 @@
+### TLS 1.2 — suites acceptées (échantillon)
+ECDHE-RSA-AES256-GCM-SHA384      Cipher is ECDHE-RSA-AES256-GCM-SHA384
+AES128-SHA                       refusée
+AES128-GCM-SHA256                refusée
+DES-CBC3-SHA                     refusée
+
+### TLS 1.3
+New, (NONE), Cipher is (NONE)
+
+### Certificat
+subject=CN=*.index-education.net
+issuer=C=IT, ST=Bergamo, L=Ponte San Pietro, O=Actalis S.p.A., CN=Actalis Domain Validation Server CA G3
+notBefore=Mar 12 09:03:19 2026 GMT
+notAfter=Dec 30 13:06:19 2026 GMT
+
+### Suites proposées par le serveur (tls1_2)

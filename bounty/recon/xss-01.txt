@@ -1,0 +1,20 @@
+### CONTEXTE de swie.index-education.com
+
+### TOUTES les URLs/chemins externes du HTML
+href="E_3_C_8BF7370DCC40325AB9F610A74E1997B4633F6621A39C23D9FC0D5B988890BAD4_L_1036/espace/css/eleve.css"
+href="https://swie.index-education.com/redirect.php?distrib=FR"
+href="./images/apple-touch-icon.png"
+href="./images/favicon-16x16.png"
+href="./images/favicon-32x32.png"
+href="./images/favicon.svg"
+href="./images/manifest.json"
+src="E_3_C_166FFF9AB97EE5EA017A774AFD19C4B4205F0C741B27263B0F8EE19C2E37F596_L_1036/imagesconnexion.js"
+src="E_3_C_1956806011B3DE1A5F1711DBAA6570E81E69570401EAF41288CC7B5B61E253EE_L_1036/eleve.js"
+src="E_3_C_42955BD71BB3A11FEF71EDF7638725EC1882484D48C819E9716A8C216864666A_L_1036/traductions.js"
+src="E_3_C_5A6DCD689F0209531D19C3310A38C332FD79D4D3879B12C266175292A8BAC036_L_1036/eleve_ext.js"
+
+### XSS réfléchie — marqueur HTML dans les paramètres
+xss=HtlMk7f3a%3Cb%3EHtlMk7f3a          brut=0 occurrences=0
+a=HtlMk7f3a%3Cb%3EHtlMk7f3a            brut=0 occurrences=0
+Login=HtlMk7f3a%3Cb%3EHtlMk7f3a        brut=0 occurrences=0
+fd=1%3Cb%3EHtlMk7f3a                   brut=0 occurrences=0
